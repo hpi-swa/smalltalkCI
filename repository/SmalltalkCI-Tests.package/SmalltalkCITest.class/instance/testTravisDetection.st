@@ -14,5 +14,5 @@ testTravisDetection
 			assert: 'true'
 			equals: (SmalltalkCI getEnv: 'CI').
 		self
-			assert: (SmalltalkCI getEnv: 'TRAVIS_SMALLTALK_VERSION') notEmpty
+			deny: (SmalltalkCI getEnv: 'TRAVIS_SMALLTALK_VERSION') isEmpty
 	]

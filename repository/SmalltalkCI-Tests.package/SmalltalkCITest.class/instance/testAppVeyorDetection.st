@@ -9,5 +9,5 @@ testAppVeyorDetection
 			assert: 'True'
 			equals: (SmalltalkCI getEnv: 'CI').
 		self
-			assert: (SmalltalkCI getEnv: 'APPVEYOR_PROJECT_NAME') notEmpty
+			deny: (SmalltalkCI getEnv: 'APPVEYOR_PROJECT_NAME') isEmpty
 	]
