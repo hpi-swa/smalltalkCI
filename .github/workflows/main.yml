@@ -19,7 +19,7 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [ ubuntu-latest, macos-latest, windows-2019 ]
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
         smalltalk:
           - Squeak64-trunk
           - Squeak64-6.0
@@ -66,18 +66,23 @@ jobs:
             smalltalk: GemStone64-3.5.8
           - os: macos-latest
             smalltalk: GemStone64-3.6.8
-          - os: windows-2019
+          - os: windows-latest
             smalltalk: Pharo64-10
-          - os: windows-2019
+          - os: windows-latest
             smalltalk: GemStone64-3.5.8
-          - os: windows-2019
+          - os: windows-latest
             smalltalk: GemStone64-3.6.8
-          - os: windows-2019
+          - os: windows-latest
             smalltalk: GemStone64-3.7.1
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.smalltalk }} on ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      # Git for Windows 2.56.1.windows.2 dropped unzip, so the Windows runners lack it:
+      # https://github.com/actions/runner-images/issues/15504
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        run: choco install unzip --yes --no-progress
       - name: Setup smalltalkCI
         uses: hpi-swa/setup-smalltalkCI@v1
         with:
