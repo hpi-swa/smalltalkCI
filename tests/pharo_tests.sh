@@ -94,16 +94,16 @@ test_get_vm_url() {
   local vm_url
 
   vm_url="$(pharo::get_vm_url "Pharo32-alpha")"
-  assertEquals "get.pharo.org/vmLatest140" "${vm_url}"
+  assertEquals "get.pharo.org/vmLatest150" "${vm_url}"
 
   vm_url="$(pharo::get_vm_url "Pharo64-alpha")"
-  assertEquals "get.pharo.org/64/vmLatest140" "${vm_url}"
+  assertEquals "get.pharo.org/64/vmLatest150" "${vm_url}"
 
   vm_url="$(pharo::get_vm_url "Pharo32-stable")"
-  assertEquals "get.pharo.org/vm130" "${vm_url}"
+  assertEquals "get.pharo.org/vm140" "${vm_url}"
 
   vm_url="$(pharo::get_vm_url "Pharo64-stable")"
-  assertEquals "get.pharo.org/64/vm130" "${vm_url}"
+  assertEquals "get.pharo.org/64/vm140" "${vm_url}"
 
   vm_url="$(pharo::get_vm_url "Pharo64-15")"
   assertEquals "get.pharo.org/64/vm150" "${vm_url}"
