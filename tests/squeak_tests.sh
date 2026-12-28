@@ -27,6 +27,20 @@ test_get_vm_details() {
   assertEquals "${config_vm_dir}/sqcogspur64linuxht/squeak" "${vm_path}"
   starts_with "${git_tag}" "v3" || fail "Unexpected git_tag: '${git_tag}'"
 
+  config_smalltalk="Squeak64-6.1"
+  vm_details="$(squeak::get_vm_details "${config_smalltalk}" "Linux" 1)"
+  set_vars vm_filename vm_path git_tag "${vm_details}"
+  assert_vm_filename "${vm_filename}" "squeak.cog.spur_linux64x64_202606270913"
+  assertEquals "${config_vm_dir}/sqcogspur64linuxht/squeak" "${vm_path}"
+  starts_with "${git_tag}" "v3" || fail "Unexpected git_tag: '${git_tag}'"
+
+  config_smalltalk="Squeak32-6.1"
+  vm_details="$(squeak::get_vm_details "${config_smalltalk}" "Linux" 1)"
+  set_vars vm_filename vm_path git_tag "${vm_details}"
+  assert_vm_filename "${vm_filename}" "squeak.cog.spur_linux32x86_202606270913"
+  assertEquals "${config_vm_dir}/sqcogspur32linuxht/squeak" "${vm_path}"
+  starts_with "${git_tag}" "v3" || fail "Unexpected git_tag: '${git_tag}'"
+
   config_smalltalk="Squeak64-6.0"
   vm_details="$(squeak::get_vm_details "${config_smalltalk}" "Linux" 1)"
   set_vars vm_filename vm_path git_tag "${vm_details}"

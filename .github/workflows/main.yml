@@ -23,11 +23,13 @@ jobs:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
         smalltalk:
           - Squeak64-trunk
+          - Squeak64-6.1
           - Squeak64-6.0
           - Squeak64-5.3
           - Squeak64-5.2
           - Squeak64-5.1
           - Squeak32-trunk
+          - Squeak32-6.1
           - Squeak32-6.0
           - Squeak32-4.5
           - Pharo64-stable
@@ -55,6 +57,8 @@ jobs:
         exclude: # exclude 32bit builds on macOS and GemStone builds on windows
           - os: macos-latest
             smalltalk: Squeak32-trunk
+          - os: macos-latest
+            smalltalk: Squeak32-6.1
           - os: macos-latest
             smalltalk: Squeak32-6.0
           - os: macos-latest

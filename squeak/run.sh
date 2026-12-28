@@ -14,6 +14,10 @@ squeak::download_image() {
   local git_tag
 
   case "${smalltalk_name}" in
+    "Squeak64-6.1")
+      download_name="Squeak64-6.1-23976.tar.gz"
+      git_tag="v3.0.9"
+      ;;
     "Squeak64-6.0")
       download_name="Squeak64-6.0-22104.tar.gz"
       git_tag="v3.0.0"
@@ -29,6 +33,10 @@ squeak::download_image() {
     "Squeak64-5.1")
       download_name="Squeak64-5.1-16555.tar.gz"
       git_tag="v2.9.4"
+      ;;
+    "Squeak32-6.1")
+      download_name="Squeak32-6.1-23976.tar.gz"
+      git_tag="v3.0.9"
       ;;
     "Squeak32-6.0")
       download_name="Squeak32-6.0-22104.tar.gz"
@@ -171,7 +179,10 @@ squeak::get_vm_details() {
     : # use defaults above
   else
     case "${smalltalk_name}" in
-      "Squeak32-6.1"|"Squeak64-6.1"|"Squeak32-6.0"|"Squeak64-6.0"|"Squeak32-5.3"|"Squeak64-5.3")
+      "Squeak32-6.1"|"Squeak64-6.1")
+        osvm_version="202606270913"
+        ;;
+      "Squeak32-6.0"|"Squeak64-6.0"|"Squeak32-5.3"|"Squeak64-5.3")
         # use defaults above
         ;;
       *)
