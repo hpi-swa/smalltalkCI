@@ -129,4 +129,35 @@ test_set_vars() {
   assertEquals "2" "${d}"
 }
 
+test_unzip_shim() {
+  local shim="${BASE}/lib/unzip_shim/unzip"
+  local mocks="${SHUNIT_TMPDIR}/mocks"
+  local bash_binary="$(command -v bash)"
+  local output
+  local status
+
+  # Without 7z
+  mkdir -p "${mocks}"
+  output="$(PATH="${mocks}" "${bash_binary}" "${shim}" -q "my file.zip" -d "my target" 2>&1)"
+  status=$?
+  assertEquals 1 "${status}"
+  if [[ "${output}" != "Neither unzip nor 7z is installed."* ]]; then
+    fail "Should report missing programs, but got: ${output}"
+  fi
+
+  # With 7z
+  printf '#!%s\necho "$*"\n' "${bash_binary}" > "${mocks}/7z"
+  chmod +x "${mocks}/7z"
+  assertEquals "x -y -omy target my file.zip" \
+    "$(PATH="${mocks}" "${bash_binary}" "${shim}" "my file.zip" -d "my target")"
+  assertEquals "e -y -omy target my file.zip" \
+    "$(PATH="${mocks}" "${bash_binary}" "${shim}" -j "my file.zip" -d "my target")"
+  assertEquals "" \
+    "$(PATH="${mocks}" "${bash_binary}" "${shim}" -q "my file.zip" -d "my target")"
+
+  # Unsupported option
+  PATH="${mocks}" "${bash_binary}" "${shim}" -l "my file.zip" &> /dev/null
+  assertEquals 1 $?
+}
+
 source "${BASE}/lib/shunit2"
