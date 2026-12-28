@@ -1,0 +1,57 @@
+#!/bin/bash
+################################################################################
+# Minimal replacement for `unzip` based on `7z`. smalltalkCI adds it to the PATH
+# if `unzip` is not installed. It is a separate program, so that it also works
+# for external scripts such as the ones from get.pharo.org.
+#
+# Usage: unzip [-q] [-j] <file.zip> [-d <directory>]
+################################################################################
+
+set -o errexit
+set -o nounset
+
+fail() {
+  echo "$1" 1>&2
+  exit 1
+}
+
+# 7z may be a native Windows program, so it needs Windows paths
+resolve_path() {
+  if command -v cygpath &> /dev/null; then
+    cygpath -w "$1"
+  else
+    echo "$1"
+  fi
+}
+
+archive=""
+target="."
+command="x"
+quiet="false"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -q) quiet="true" ;;
+    -j) command="e" ;; # extract without directory structure
+    -d)
+      [[ $# -ge 2 ]] || fail "unzip (smalltalkCI shim): -d expects a directory."
+      target=$2
+      shift
+      ;;
+    -*) fail "unzip (smalltalkCI shim): unsupported option '$1'. Please install unzip." ;;
+    *)
+      [[ -z "${archive}" ]] || fail "unzip (smalltalkCI shim): unexpected argument '$1'. Please install unzip."
+      archive=$1
+      ;;
+  esac
+  shift
+done
+
+[[ -n "${archive}" ]] || fail "unzip (smalltalkCI shim): no zip file given."
+
+if ! command -v 7z &> /dev/null; then
+  fail "Neither unzip nor 7z is installed. Please install one of them to extract '${archive}'."
+fi
+
+[[ "${quiet}" = "true" ]] && exec 1> /dev/null
+exec 7z "${command}" -y "-o$(resolve_path "${target}")" "$(resolve_path "${archive}")"

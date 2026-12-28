@@ -426,9 +426,20 @@ prepare_folders() {
 }
 
 ################################################################################
+# Add a shim for unzip to the PATH if unzip is not installed. The shim uses 7z,
+# or prints an error when it is called and 7z is not installed either.
+################################################################################
+ensure_unzip() {
+  if ! program_exists "unzip"; then
+    export PATH="${PATH}:${SMALLTALK_CI_HOME}/lib/unzip_shim"
+  fi
+}
+
+################################################################################
 # Set up build environment.
 ################################################################################
 prepare_environment() {
+  ensure_unzip
   add_env_vars
   if is_linux_build && is_sudo_enabled; then
     raise_rtprio_limit
