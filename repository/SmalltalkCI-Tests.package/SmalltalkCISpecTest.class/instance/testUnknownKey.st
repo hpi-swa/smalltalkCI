@@ -2,4 +2,4 @@ testing
 testUnknownKey
 	self
 		assertInvalidSpec: 'SmalltalkCISpec { #loadin : [] }'
-		mentions: #('loadin' 'SmalltalkCISpec' '#loading' '#testing')
+		mentions: #('Unknown key #loadin in SmalltalkCISpec.' '#loading' '#testing')
