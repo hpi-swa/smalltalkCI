@@ -209,6 +209,16 @@ gemstone::test_project() {
 }
 
 ################################################################################
+# GemStone 3.5 and 3.6 (used by superDoit) come with libraries that request an
+# executable stack. glibc 2.41 and later refuse to load them by default.
+################################################################################
+gemstone::allow_executable_stack() {
+  if [[ "$(uname -s)" = "Linux" ]]; then
+    export GLIBC_TUNABLES="${GLIBC_TUNABLES:+${GLIBC_TUNABLES}:}glibc.rtld.execstack=2"
+  fi
+}
+
+################################################################################
 # Handle GemStone-specific shared memory needs for Darwin on GitHub.
 ################################################################################
 gemstone::darwin_shared_mem_setup() {
@@ -285,6 +295,7 @@ run_build() {
 		fi
 	fi
 
+	gemstone::allow_executable_stack
 	gemstone::darwin_shared_mem_setup
 	gemstone::prepare_gemstone
 	gemstone::prepare_superDoit
