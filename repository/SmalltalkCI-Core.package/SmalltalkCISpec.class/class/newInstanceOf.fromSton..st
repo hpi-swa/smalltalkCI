@@ -7,6 +7,6 @@ newInstanceOf: aClass fromSton: stonReader
 	keys := instance class allInstVarNames collect: [ :each | each asString ].
 	stonReader parseMapDo: [ :key :value | | index |
 		index := keys indexOf: key asString.
-		index = 0 ifTrue: [ STONReaderError signal: (self unknownKey: key in: aClass knownKeys: keys) ].
+		index = 0 ifTrue: [ stonReader error: (self unknownKey: key in: aClass knownKeys: keys) ].
 		instance instVarAt: index put: value ].
 	^ instance
