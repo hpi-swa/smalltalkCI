@@ -1,8 +1,13 @@
 {
 	"class" : {
 		"defaultName" : "fn 11/20/2017 12:53",
-		"fromFile:" : "fn 11/20/2017 13:35",
-		"fromStream:" : "fn 11/21/2017 11:00",
+		"fromFile:" : "GabrielDarbord 12/28/2026 22:45",
+		"fromSton:" : "GabrielDarbord 12/28/2026 22:45",
+		"fromStream:" : "fn 12/29/2026 08:30",
+		"internalKeys" : "fn 12/29/2026 08:30",
+		"newInstanceOf:fromSton:" : "fn 12/29/2026 08:30",
+		"platformSpecificKeys" : "fn 12/29/2026 08:30",
+		"unknownKey:in:knownKeys:" : "fn 12/29/2026 08:30",
 		"writeOn:" : "fn 7/11/2016 16:11" },
 	"instance" : {
 		"addLoadSpec:" : "EstebanLorenzano 1/26/2016 17:41",

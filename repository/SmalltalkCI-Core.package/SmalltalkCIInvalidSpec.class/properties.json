@@ -6,7 +6,8 @@
 		 ],
 	"commentStamp" : "",
 	"instvars" : [
-		"originalError" ],
+		"originalError",
+		"fileName" ],
 	"name" : "SmalltalkCIInvalidSpec",
 	"pools" : [
 		 ],
