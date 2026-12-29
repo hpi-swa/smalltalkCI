@@ -197,6 +197,13 @@ squeak::get_vm_details() {
     esac
   fi
 
+  if [[ "${os_name}" = "Linux" ]] && ! is_64bit \
+      && [[ "${osvm_version}" = "202606270913" ]]; then
+    # This VM crashes on startup, see
+    # https://github.com/OpenSmalltalk/opensmalltalk-vm/issues/818
+    osvm_version="202312181441"
+  fi
+
   case "${os_name}" in
     "Linux")
       if is_64bit; then
