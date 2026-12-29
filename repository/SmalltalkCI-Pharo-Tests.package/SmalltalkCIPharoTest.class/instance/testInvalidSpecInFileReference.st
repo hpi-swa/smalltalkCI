@@ -7,5 +7,5 @@ testInvalidSpecInFileReference
 	'' ]
 		on: SCIError
 		do: [ :error | error messageText ].
-	#('invalid.ston' 'Unknown key #loadin') do: [ :each |
+	#('invalid.ston' 'Unknown key "#loadin"') do: [ :each |
 		self assert: (message findString: each) > 0 ]
