@@ -172,6 +172,14 @@ gemstone::load_project() {
 }
 
 
+gemstone::stop_stone() {
+  if [[ "${STONE_STARTED}" = "TRUE" ]]; then
+    fold_start stop_stone "Stopping stone..."
+      stopstone "${STONE_NAME}" DataCurator swordfish
+    fold_end stop_stone
+  fi
+}
+
 ################################################################################
 # Run tests.
 # Locals:
@@ -193,11 +201,7 @@ gemstone::test_project() {
 		status=$?
 	popd
 
-	if [ "$STONE_STARTED" = "TRUE" ] ; then
-    fold_start stop_stone "Stopping stone..."
-      stopstone "${STONE_NAME}" DataCurator swordfish 
-    fold_end stop_stone
-	fi
+  gemstone::stop_stone
 
 	fold_end run_tests 
   if is_nonzero "${status}"; then
@@ -300,9 +304,19 @@ run_build() {
 	gemstone::prepare_gemstone
 	gemstone::prepare_superDoit
 	gemstone::prepare_gsdevkit_stones
-  gemstone::prepare_stone "${config_smalltalk}"
-  gemstone::load_project
-  gemstone::test_project
+  if [[ "${config_setup_only}" = "true" ]]; then
+    # Keep cleanup local to setup, including failures that exit during load.
+    (
+      trap gemstone::stop_stone EXIT
+      gemstone::prepare_stone "${config_smalltalk}"
+      consume_build_status_file
+      gemstone::load_project
+    )
+  else
+    gemstone::prepare_stone "${config_smalltalk}"
+    gemstone::load_project
+    gemstone::test_project
+  fi
 }
 ################################################################################
 # Handle GemStone-specific options.

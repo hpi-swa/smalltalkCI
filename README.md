@@ -576,6 +576,7 @@ OPTIONS:
   --no-color          Disable colored output
   --no-tracking       Disable collection of anonymous build metrics (Travis CI & AppVeyor only).
   -s | --smalltalk    Overwrite Smalltalk image selection.
+  --setup-only        Prepare the image and load the project without running tests.
   --uninstall         Remove symlink to any smalltalkCI instance.
   -v | --verbose      Enable 'set -x'.
   --vm                Custom VM for build (Squeak/Pharo).
