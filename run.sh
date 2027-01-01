@@ -306,6 +306,7 @@ set_context_options() {
 #   config_debug
 #   config_headless
 #   config_overwrite_cache
+#   config_setup_only
 #   config_smalltalk
 #   config_verbose
 # Arguments:
@@ -371,6 +372,10 @@ parse_options() {
 (e.g. 'smalltalkci -s Squeak64-trunk')."
       fi
       shift 2
+      ;;
+    --setup-only)
+      config_setup_only="true"
+      shift
       ;;
     -v | --verbose)
       config_verbose="true"
@@ -572,6 +577,7 @@ main() {
   local config_image=""
   export config_overwrite_cache="false"
   export config_smalltalk=""
+  local config_setup_only="false"
   local config_ston=""
   export config_tracking="true"
   local config_verbose="false"
@@ -588,10 +594,14 @@ main() {
   set_context_options
   config_vm_dir="${SMALLTALK_CI_VMS}/${config_smalltalk}"
   prepare_folders
-  export_coveralls_data
+  if [[ "${config_setup_only}" != "true" ]]; then
+    export_coveralls_data
+  fi
   prepare_environment
   run "$@"
-  finalize
+  if [[ "${config_setup_only}" != "true" ]]; then
+    finalize
+  fi
 }
 
 # Run main if script is not being tested

@@ -419,9 +419,8 @@ run_build() {
   if is_trunk_build || image_is_user_provided; then
     squeak::prepare_image
   fi
-  if ston_includes_loading; then
-    squeak::load_project "${config_smalltalk}"
-    check_and_consume_build_status_file
+  load_project_if_needed squeak::load_project "${config_smalltalk}"
+  if [[ "${config_setup_only}" != "true" ]]; then
+    squeak::test_project
   fi
-  squeak::test_project
 }

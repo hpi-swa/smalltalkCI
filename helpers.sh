@@ -75,6 +75,7 @@ print_help() {
     --no-color              Disable colored output
     --no-tracking           Disable collection of anonymous build metrics (Travis CI & AppVeyor only).
     -s | --smalltalk        Overwrite Smalltalk image selection.
+    --setup-only            Prepare the image and load the project without running tests.
     --uninstall             Remove symlink to any smalltalkCI instance.
     -v | --verbose          Enable 'set -x'.
     --vm                    Custom VM for build (Squeak/Pharo).
@@ -267,8 +268,17 @@ starts_with() {
   [[ "$1" == "$2"* ]]
 }
 
-ston_includes_loading() {
-  grep -Fq "#loading" "${config_ston}"
+load_project_if_needed() {
+  # Without a test phase, loading is the only chance to parse the spec and
+  # run loading hooks, even when there is no #loading section.
+  if [[ "${config_setup_only}" = "true" ]]; then
+    # A reused build directory may still hold the previous build's result.
+    consume_build_status_file
+  elif ! grep -Fq "#loading" "${config_ston}"; then
+    return 0
+  fi
+  "$@"
+  check_and_consume_build_status_file
 }
 
 debug_enabled() {

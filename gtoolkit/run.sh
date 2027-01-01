@@ -237,9 +237,8 @@ run_build() {
     gtoolkit::prepare_gt "${config_smalltalk}"
   fi
 
-  if ston_includes_loading; then
-    gtoolkit::load_project
-    check_and_consume_build_status_file
+  load_project_if_needed gtoolkit::load_project
+  if [[ "${config_setup_only}" != "true" ]]; then
+    gtoolkit::test_project
   fi
-  gtoolkit::test_project
 }

@@ -444,9 +444,8 @@ run_build() {
   if ! vm_is_user_provided; then
     pharo::prepare_vm "${config_smalltalk}"
   fi
-  if ston_includes_loading; then
-    pharo::load_project
-    check_and_consume_build_status_file
+  load_project_if_needed pharo::load_project
+  if [[ "${config_setup_only}" != "true" ]]; then
+    pharo::test_project
   fi
-  pharo::test_project
 }
